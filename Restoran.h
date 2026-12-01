@@ -6,8 +6,8 @@
 
 using namespace std;
 
-typedef elemenPelanggan *adrPelanggan;
-typedef elemenPesanan *adrPesanan;
+typedef struct elemenPelanggan *adrPelanggan;
+typedef struct elemenPesanan *adrPesanan;
 
 struct Pelanggan {
     int nomorMeja;
