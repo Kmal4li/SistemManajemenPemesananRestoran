@@ -102,7 +102,7 @@ void deleteAfterParent(ListPelanggan &L, adrPelanggan prec, adrPelanggan p) {
 
 adrPelanggan findParent(ListPelanggan L, int nomorMeja) {
     adrPelanggan P = L.first;
-    while (P != NULL && P->info.nomorMeja != nomorMeja) {
+    while (P != nullptr && P->info.nomorMeja != nomorMeja) {
         P = P->next;
     }
     return P;
@@ -110,12 +110,12 @@ adrPelanggan findParent(ListPelanggan L, int nomorMeja) {
 
 void printParent(ListPelanggan L) {
     adrPelanggan P = L.first;
-    if (P == NULL) {
+    if (P == nullptr) {
         cout << "List pelanggan kosong." << endl;
         return;
     }
     int no = 1;
-    while (P != NULL) {
+    while (P != nullptr) {
         cout << no << ". Meja " << P->info.nomorMeja
              << " - " << P->info.nama << endl;
         P = P->next;
@@ -126,14 +126,14 @@ void printParent(ListPelanggan L) {
 adrPesanan createChild(Pesanan data) {
     adrPesanan q = new elemenPesanan;
     q->info = data;
-    q->next = NULL;
+    q->next = nullptr;
     return q;
 }
 
 //Child
 
 void insertFirstChild(adrPelanggan P, adrPesanan q) {
-    if (P == NULL) {
+    if (P == nullptr) {
         return;
     }
     q->next = P->nextFood;
@@ -141,14 +141,14 @@ void insertFirstChild(adrPelanggan P, adrPesanan q) {
 }
 
 void insertLastChild(adrPelanggan P, adrPesanan q) {
-    if (P == NULL) {
+    if (P == nullptr) {
         return;
     }
-    if (P->nextFood == NULL) {
+    if (P->nextFood == nullptr) {
         P->nextFood = q;
     } else {
         adrPesanan Q = P->nextFood;
-        while (Q->next != NULL) {
+        while (Q->next != nullptr) {
             Q = Q->next;
         }
         Q->next = q;
@@ -156,7 +156,7 @@ void insertLastChild(adrPelanggan P, adrPesanan q) {
 }
 
 void insertAfterChild(adrPesanan Prec, adrPesanan q) {
-    if (Prec == NULL) {
+    if (Prec == nullptr) {
         return;
     }
     q->next = Prec->next;
@@ -164,64 +164,64 @@ void insertAfterChild(adrPesanan Prec, adrPesanan q) {
 }
 
 void deleteFirstChild(adrPelanggan P) {
-    if (P == NULL || P->nextFood == NULL) {
+    if (P == nullptr || P->nextFood == nullptr) {
         return;
     }
     adrPesanan q = P->nextFood;
     P->nextFood = q->next;
-    q->next = NULL;
+    q->next = nullptr;
     delete q;
 }
 
 void deleteLastChild(adrPelanggan P) {
-    if (P == NULL || P->nextFood == NULL) {
+    if (P == nullptr || P->nextFood == nullptr) {
         return;
     }
-    if (P->nextFood->next == NULL) {
+    if (P->nextFood->next == nullptr) {
         deleteFirstChild(P);
     } else {
         adrPesanan Q = P->nextFood;
-        while (Q->next->next != NULL) {
+        while (Q->next->next != nullptr) {
             Q = Q->next;
         }
         delete Q->next;
-        Q->next = NULL;
+        Q->next = nullptr;
     }
 }
 
 void deleteAfterChild(adrPesanan Prec) {
-    if (Prec == NULL || Prec->next == NULL) {
+    if (Prec == nullptr || Prec->next == nullptr) {
         return;
     }
     adrPesanan q = Prec->next;
     Prec->next = q->next;
-    q->next = NULL;
+    q->next = nullptr;
     delete q;
 }
 
 adrPesanan findChild(adrPelanggan P, string namaMenu) {
-    if (P == NULL) {
-        return NULL;
+    if (P == nullptr) {
+        return nullptr;
     }
     adrPesanan q = P->nextFood;
-    while (q != NULL && q->info.namaMenu != namaMenu) {
+    while (q != nullptr && q->info.namaMenu != namaMenu) {
         q = q->next;
     }
     return q;
 }
 
 void printChild(adrPelanggan P) {
-    if (P == NULL) {
+    if (P == nullptr) {
         cout << "Pelanggan tidak ditemukan." << endl;
         return;
     }
     adrPesanan q = P->nextFood;
-    if (q == NULL) {
+    if (q == nullptr) {
         cout << "   (belum ada pesanan)" << endl;
         return;
     }
     int no = 1;
-    while (q != NULL) {
+    while (q != nullptr) {
         cout << "   " << no << ". " << C->info.namaMenu
              << " (jumlah: " << q->info.jumlahPesanan << ")" << endl;
         q = q->next;
@@ -231,18 +231,18 @@ void printChild(adrPelanggan P) {
 
 void printAll(ListPelanggan L) {
     adrPelanggan P = L.first;
-    if (P == NULL) {
+    if (P == nullptr) {
         cout << "List pelanggan kosong." << endl;
         return;
     }
-    while (P != NULL) {
+    while (P != nullptr) {
         cout << "Meja " << P->info.nomorMeja
              << " - " << P->info.nama << endl;
         printChild(P);
         P = P->next;
     }
 
-    while (P != NULL && P->info.nomorMeja != nomorMeja) {
+    while (P != nullptr && P->info.nomorMeja != nomorMeja) {
         P = P->next;
     }
 
@@ -252,13 +252,13 @@ void printAll(ListPelanggan L) {
 void printParent(ListPelanggan L) {
     adrPelanggan P = L.first;
 
-    if (P == NULL) {
+    if (P == nullptr) {
         cout << "List pelanggan kosong." << endl;
         return;
     }
 
     int no = 1;
-    while (P != NULL) {
+    while (P != nullptr) {
         cout << no << ". Meja " << P->info.nomorMeja
              << " Atas nama:  " << P->info.nama << endl;
         P = P->next;
