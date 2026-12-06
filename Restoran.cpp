@@ -101,11 +101,12 @@ void deleteAfterParent(ListPelanggan &L, adrPelanggan prec, adrPelanggan p) {
 */
 
 adrPelanggan findParent(ListPelanggan L, int nomorMeja) {
-    adrPelanggan P = L.first;
-    while (P != nullptr && P->info.nomorMeja != nomorMeja) {
-        P = P->next;
+    adrPelanggan p = L.first;
+    
+    while (p != nullptr && P->info.nomorMeja != nomorMeja) {
+        p = p->next;
     }
-    return P;
+    return p;
 }
 
 void printParent(ListPelanggan L) {
@@ -123,44 +124,34 @@ void printParent(ListPelanggan L) {
     }
 }
 
-adrPesanan createChild(Pesanan data) {
-    adrPesanan q = new elemenPesanan;
-    q->info = data;
-    q->next = nullptr;
+adrPesanan createChild(String namaMenu, int jumlah) {
+    adrPesanan p = new elemenPesanan;
+
+    p->info.namaMenu = namaMenu;
+    p->info.jumlah = jumlah;
+    p->next = nullptr;
     return q;
 }
 
 //Child
 
-void insertFirstChild(adrPelanggan P, adrPesanan q) {
-    if (P == nullptr) {
-        return;
+void insertChild(adrPelanggan p, adrPesanan q) {
+    if (p != nullptr) {
+        if (p->nextFood == nullptr) {
+            p->nextFood = q;
+        } else {
+            adrPesanan c = p->nextFood;
+            
+            while (c->next != nullptr) {
+                c = c->next;
+            }
+            c->next = q;
+        }
     }
+}
+
     q->next = P->nextFood;
     P->nextFood = q;
-}
-
-void insertLastChild(adrPelanggan P, adrPesanan q) {
-    if (P == nullptr) {
-        return;
-    }
-    if (P->nextFood == nullptr) {
-        P->nextFood = q;
-    } else {
-        adrPesanan Q = P->nextFood;
-        while (Q->next != nullptr) {
-            Q = Q->next;
-        }
-        Q->next = q;
-    }
-}
-
-void insertAfterChild(adrPesanan Prec, adrPesanan q) {
-    if (Prec == nullptr) {
-        return;
-    }
-    q->next = Prec->next;
-    Prec->next = q;
 }
 
 void deleteFirstChild(adrPelanggan P) {
