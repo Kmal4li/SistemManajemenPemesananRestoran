@@ -48,19 +48,18 @@ void insertAfterParent(ListPelanggan &L, adrPelanggan prec, adrPelanggan p);
 void deleteFirstParent(ListPelanggan &L, adrPelanggan p);
 void deleteLastParent(ListPelanggan &L, adrPelanggan p);
 void deleteAfterParent(ListPelanggan &L, adrPelanggan prec, adrPelanggan p);
+void deleteParent(ListPelanggan &L, int nomorMeja);
 
 adrPelanggan findParent(ListPelanggan L, int nomorMeja);
 void printParent(ListPelanggan L);
 
 //Child
 adrPesanan createChild(string namaMenu, int jumlahPesanan);
-void insertFirstChild(adrPelanggan p, adrPesanan q);
-void insertLastChild(adrPelanggan p, adrPesanan q);
-void insertAfterChild(adrPesanan prec, adrPesanan q);
+void insertChild(adrPelanggan p, adrPesanan q);
 
-void deleteFirstChild(adrPelanggan p, adrPesanan q);
-void deleteLastChild(adrPelanggan p, adrPesanan q);
-void deleteAfterChild(adrPesanan prec, adrPesanan q);
+void deleteFirstChild(adrPelanggan p);
+void deleteAfterChild(adrPesanan Prec);
+void deleteChild(adrPelanggan p, string namaM);
 
 adrPesanan findChild(adrPelanggan p, string namaMenu);
 void printChild(adrPelanggan p);
