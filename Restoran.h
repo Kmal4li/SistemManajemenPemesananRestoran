@@ -6,13 +6,16 @@
 
 using namespace std;
 
-typedef struct elemenPelanggan *adrPelanggan;
-typedef struct elemenPesanan *adrPesanan;
+struct elemenPelanggan;
+struct elemenPesanan;
+
+typedef elemenPelanggan *adrPelanggan;
+typedef elemenPesanan *adrPesanan;
 
 struct Pelanggan {
     int nomorMeja;
     string nama;
-    adrPesanan firstPesanan;
+    string statusMeja;
 };
 
 struct Pesanan {
@@ -28,44 +31,34 @@ struct elemenPesanan {
 struct elemenPelanggan {
     Pelanggan info;
     adrPelanggan next;
-    adrPelanggan prev;
     adrPesanan nextFood;
 };
 
 struct ListPelanggan {
     adrPelanggan first;
-    adrPelanggan last;
 };
 
 void createList(ListPelanggan &L);
 
-//Parent
+// Parent
 adrPelanggan createParent(int nomorMeja, string nama);
-void insertFirstParent(ListPelanggan &L, adrPelanggan p);
-void insertLastParent(ListPelanggan &L, adrPelanggan p);
-void insertAfterParent(ListPelanggan &L, adrPelanggan prec, adrPelanggan p);
-
-void deleteFirstParent(ListPelanggan &L, adrPelanggan p);
-void deleteLastParent(ListPelanggan &L, adrPelanggan p);
-void deleteAfterParent(ListPelanggan &L, adrPelanggan prec, adrPelanggan p);
+void insertParent(ListPelanggan &L, adrPelanggan p);
 void deleteParent(ListPelanggan &L, int nomorMeja);
-
 adrPelanggan findParent(ListPelanggan L, int nomorMeja);
 void printParent(ListPelanggan L);
 
-//Child
-adrPesanan createChild(string namaMenu, int jumlahPesanan);
+// Child
+adrPesanan createChild(string namaMenu, int jumlah);
 void insertChild(adrPelanggan p, adrPesanan q);
-
-void deleteFirstChild(adrPelanggan p);
-void deleteAfterChild(adrPesanan Prec);
-void deleteChild(adrPelanggan p, string namaM);
-
-adrPesanan findChild(adrPelanggan p, string namaMenu);
+void deleteChild(adrPelanggan p, string namaMenu);
+void findChild(ListPelanggan L, string namaMenu);
 void printChild(adrPelanggan p);
 
-//print all
+//fitur nambahin sendiri
+void updateStatusMeja(ListPelanggan &L, int nomorMeja, string status);
+void printStatusMeja(ListPelanggan L);
+
+// print semua
 void printAll(ListPelanggan L);
 
-
-#endif // MLL_H_INCLUDED
+#endif

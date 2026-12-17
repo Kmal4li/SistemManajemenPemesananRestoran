@@ -1,125 +1,71 @@
+
 #include <iostream>
 #include "Restoran.h"
 
 using namespace std;
 
+// anti ai mas:p
+
 void createList(ListPelanggan &L) {
     L.first = nullptr;
-    L.last = nullptr;
 }
 
+// Parent
 adrPelanggan createParent(int nomorMeja, string nama) {
     adrPelanggan p = new elemenPelanggan;
 
     p->info.nomorMeja = nomorMeja;
     p->info.nama = nama;
+    p->info.statusMeja = "Terisi";
     p->next = nullptr;
-    p->prev = nullptr;
     p->nextFood = nullptr;
 
     return p;
 }
 
-void insertFirstParent(ListPelanggan &L, adrPelanggan p) {
-    if(L.first == nullptr) {
+void insertParent(ListPelanggan &L, adrPelanggan p) {
+    if (L.first == nullptr) {
         L.first = p;
-        L.last = p;
     } else {
-        p->next = L.first;
-        L.first->prev = p;
-        L.first = p;
+        adrPelanggan q = L.first;
+
+        while (q->next != nullptr) {
+            q = q->next;
+        }
+
+        q->next = p;
     }
 }
 
-void insertLastParent(ListPelanggan &L, adrPelanggan p) {
-    if(L.first == nullptr) {
-        L.first = p;
-        L.last = p;
-    } else {
-        p->prev = L.last;
-        L.last->next = p;
-        L.last = p;
-    }
-}
-
-
-void insertAfterParent(ListPelanggan &L, adrPelanggan prec, adrPelanggan p) {
-    if(L.first == nullptr) {
-        L.first = p;
-        L.last = p;
-    } else {
-        p->next = prec->next;
-        p->prev = prec;
-        prec->next->prev = p;
-        prec->next = p;
-    }
-}
-
-
-
-void deleteFirstParent(ListPelanggan &L, adrPelanggan p) {
-    p = L.first;
-
-    if(L.first == L.last) {
-        L.first = nullptr;
-        L.last = nullptr;
-    } else {
-        L.first = p->next;
-        L.first->prev = nullptr;
-        p->next = nullptr;
-    }
-}
-
-void deleteLastParent(ListPelanggan &L, adrPelanggan p) {
-    p = L.last;
-
-    if(L.first == L.last) {
-        L.first = nullptr;
-        L.last = nullptr;
-    } else {
-        L.last = p->prev;
-        L.last->next = nullptr;
-        p->prev = nullptr;
-    }
-}
-
-
-void deleteAfterParent(ListPelanggan &L, adrPelanggan prec, adrPelanggan p) {
-    if(L.first == nullptr) {
-        p = nullptr;
-    } else if(L.first == L.last) {
-        p = L.first;
-        L.first = nullptr;
-        L.last = nullptr;
-    } else {
-        p = prec->next;
-        prec->next = p->next;
-        p->next->prev = prec;
-        p->prev = nullptr;
-        p->next = nullptr;
-    }
-}
-
-
+//cari dulu parent baru dihapus, trs childnya jg keapus
 void deleteParent(ListPelanggan &L, int nomorMeja) {
     adrPelanggan p = findParent(L, nomorMeja);
 
     if (p != nullptr) {
-        if (p == L.first) {
-            deleteFirstParent(L, p);
-        } else if (p == L.last) {
-            deleteLastParent(L, p);
-        } else {
-            p->prev->next = p->next;
-            p->next->prev = p->prev;
-            p->next = nullptr;
-            p->prev = nullptr;
+
+        adrPesanan q = p->nextFood;
+
+        while (q != nullptr) {
+            adrPesanan hapus = q;
+            q = q->next;
+            hapus->next = nullptr;
         }
 
-        while (p->nextFood != nullptr) {
-            deleteFirstChild(p);
+        p->nextFood = nullptr;
+
+        if (p == L.first) {
+            L.first = p->next;
+        } else {
+            adrPelanggan prec = L.first;
+
+            while (prec->next != p) {
+                prec = prec->next;
+            }
+
+            prec->next = p->next;
         }
-        delete p;
+
+        p->next = nullptr;
     }
 }
 
@@ -134,142 +80,192 @@ adrPelanggan findParent(ListPelanggan L, int nomorMeja) {
 }
 
 void printParent(ListPelanggan L) {
-    adrPelanggan P = L.first;
+    adrPelanggan p = L.first;
 
-    if (P == nullptr) {
+    if (p == nullptr) {
         cout << "List pelanggan kosong." << endl;
         return;
     }
+
     int no = 1;
-    while (P != nullptr) {
-        cout << no << ". Meja " << P->info.nomorMeja
-             << " - " << P->info.nama << endl;
-        P = P->next;
+
+    while (p != nullptr) {
+        cout << no << ". Meja " << p->info.nomorMeja
+             << " Atas nama: " << p->info.nama
+             << " | Status: " << p->info.statusMeja << endl;
+
+        p = p->next;
         no++;
     }
 }
 
 // Child
-
-adrPesanan createChild(string namaMenu, int jumlahPesanan) {
+adrPesanan createChild(string namaMenu, int jumlah) {
     adrPesanan p = new elemenPesanan;
 
     p->info.namaMenu = namaMenu;
-    p->info.jumlahPesanan = jumlahPesanan;
+    p->info.jumlahPesanan = jumlah;
     p->next = nullptr;
 
     return p;
 }
 
+// kalau menu udh ada nnti dijumlahin (gaboleh spasi ya)
 void insertChild(adrPelanggan p, adrPesanan q) {
-    if (p != nullptr) {
-        if (p->nextFood == nullptr) {
-            p->nextFood = q;
-        } else {
-            adrPesanan c = p->nextFood;
-
-            while (c->next != nullptr) {
-                c = c->next;
-            }
-            c->next = q;
-        }
-    }
-}
-
-void deleteFirstChild(adrPelanggan P) {
-    if (P == nullptr || P->nextFood == nullptr) {
-        return;
-    }
-    adrPesanan q = P->nextFood;
-    P->nextFood = q->next;
-    q->next = nullptr;
-    delete q;
-}
-
-void deleteLastChild(adrPelanggan P) {
-    if (P == nullptr || P->nextFood == nullptr) {
-        return;
-    }
-    if (P->nextFood->next == nullptr) {
-        deleteFirstChild(P);
+    if (p->nextFood == nullptr) {
+        p->nextFood = q;
     } else {
-        adrPesanan Q = P->nextFood;
-        while (Q->next->next != nullptr) {
-            Q = Q->next;
+        adrPesanan r = p->nextFood;
+
+        while (r->next != nullptr &&
+               r->info.namaMenu != q->info.namaMenu) {
+            r = r->next;
         }
-        delete Q->next;
-            Q->next = nullptr;
-    }
-}
 
-void deleteAfterChild(adrPesanan Prec) {
-    if (Prec == nullptr || Prec->next == nullptr) {
-        return;
-    }
-    adrPesanan q = Prec->next;
-    Prec->next = q->next;
-    q->next = nullptr;
-    delete q;
-}
-
-void deleteChild(adrPelanggan p, string namaMenu) {
-    if (p != nullptr && p->nextFood != nullptr) {
-        if (p->nextFood->info.namaMenu == namaMenu) {
-            deleteFirstChild(p);
+        if (r->info.namaMenu == q->info.namaMenu) {
+            r->info.jumlahPesanan += q->info.jumlahPesanan;
         } else {
-            adrPesanan prec = p->nextFood;
-            while (prec->next != nullptr && prec->next->info.namaMenu != namaMenu) {
-                prec = prec->next;
-            }
-            deleteAfterChild(prec);
+            r->next = q;
         }
     }
 }
 
-adrPesanan findChild(adrPelanggan P, string namaMenu) {
-    if (P == nullptr) {
-        return nullptr;
-    }
-    adrPesanan q = P->nextFood;
-    while (q != nullptr && q->info.namaMenu != namaMenu) {
-        q = q->next;
-    }
-    return q;
-}
-
-void printChild(adrPelanggan p) {
+// menghapus child berdasarkan nama menu
+void deleteChild(adrPelanggan p, string namaMenu) {
     if (p == nullptr) {
-        cout << "Pelanggan tidak ditemukan." << endl;
+        cout << "Pelanggan tidak ditemukan!" << endl;
         return;
     }
 
     adrPesanan q = p->nextFood;
+    adrPesanan prec = nullptr;
+
+    while (q != nullptr && q->info.namaMenu != namaMenu) {
+        prec = q;
+        q = q->next;
+    }
+
     if (q == nullptr) {
+        cout << "Pesanan tidak ditemukan!" << endl;
+    } else {
+        if (prec == nullptr) {
+            p->nextFood = q->next;
+        } else {
+            prec->next = q->next;
+        }
+
+        q->next = nullptr;
+
+        cout << "Pesanan berhasil dihapus!" << endl;
+    }
+}
+
+void findChild(ListPelanggan L, string namaMenu) {
+    adrPelanggan p = L.first;
+    bool ditemukan = false;
+
+    cout << "\n===== HASIL PENCARIAN PESANAN =====" << endl;
+    cout << "Menu: " << namaMenu << endl;
+
+    while (p != nullptr) {
+        adrPesanan q = p->nextFood;
+
+        while (q != nullptr) {
+            if (q->info.namaMenu == namaMenu) {
+                cout << "Meja " << p->info.nomorMeja
+                     << " - " << p->info.nama
+                     << " - Jumlah: " << q->info.jumlahPesanan
+                     << endl;
+
+                ditemukan = true;
+            }
+
+            q = q->next;
+        }
+
+        p = p->next;
+    }
+
+    if (!ditemukan) {
+        cout << "Menu tidak ditemukan." << endl;
+    }
+}
+
+//nampilin pesenan berdasarkan nomor meja
+void printChild(adrPelanggan p) {
+    if (p == nullptr || p->nextFood == nullptr) {
         cout << "   (belum ada pesanan)" << endl;
         return;
     }
 
+    adrPesanan q = p->nextFood;
     int no = 1;
+
     while (q != nullptr) {
         cout << "   " << no << ". " << q->info.namaMenu
              << " (jumlah: " << q->info.jumlahPesanan << ")" << endl;
+
         q = q->next;
         no++;
     }
 }
 
+// nampilin semua pelanggan sm pesenenan masing2
 void printAll(ListPelanggan L) {
     adrPelanggan p = L.first;
 
     if (p == nullptr) {
         cout << "List pelanggan kosong." << endl;
+        return;
     }
 
     while (p != nullptr) {
-        cout << "Meja " << p->info.nomorMeja
-             << " - " << p->info.nama << endl;
+        cout << "\nMeja " << p->info.nomorMeja << endl;
+        cout << "Nama: " << p->info.nama << endl;
+        cout << "Pesanan:" << endl;
+
         printChild(p);
 
         p = p->next;
+    }
+}
+
+//fitur kreatif
+void updateStatusMeja(ListPelanggan &L, int nomorMeja, string status) {
+    adrPelanggan p = findParent(L, nomorMeja);
+
+    if (p == nullptr) {
+        cout << "Pelanggan atau reservasi tidak ditemukan!" << endl;
+    } else {
+        p->info.statusMeja = status;
+        cout << "Status meja berhasil diubah." << endl;
+    }
+}
+
+void printStatusMeja(ListPelanggan L) {
+    cout << "\n===== STATUS MEJA RESTORAN =====" << endl;
+
+    int jumlahMeja = 2;
+
+    adrPelanggan p = L.first;
+
+    while (p != nullptr) {
+        if (p->info.nomorMeja > jumlahMeja) {
+            jumlahMeja = p->info.nomorMeja;
+        }
+
+        p = p->next;
+    }
+
+    for (int i = 1; i <= jumlahMeja; i++) {
+        p = findParent(L, i);
+
+        cout << "Meja " << i << " : ";
+
+        if (p == nullptr) {
+            cout << "Tersedia" << endl;
+        } else {
+            cout << p->info.statusMeja << " (" << p->info.nama << ")" << endl;
+        }
     }
 }
